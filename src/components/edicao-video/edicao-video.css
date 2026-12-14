@@ -1,0 +1,201 @@
+/* ==========================================================================
+   Edição de Vídeos com IA — Simplí AI Academy
+   Estilos escopados em .ev-page para não afetar o restante do site.
+   Layout modelado com ritmo alternado (dark grid + painéis claros arredondados)
+   mantendo a paleta (#0C140F + #12CC1E) e a tipografia da Simplí.
+   ========================================================================== */
+
+.ev-page {
+  --ev-bg: #0c140f;
+  --ev-bg-deep: #070d09;
+  --ev-panel: #f4f7f4;
+  --ev-ink: #0c140f;
+  --ev-green: #12cc1e;
+  --ev-green-bright: #24e832;
+  --ev-green-dark: #0b9615;
+  background-color: var(--ev-bg);
+  color: #ffffff;
+  overflow-x: clip;
+}
+
+.ev-page .tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fundo escuro com grade sutil */
+.ev-dark-grid {
+  position: relative;
+  background-color: var(--ev-bg);
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Painel claro arredondado com grade sutil (ritmo alternado) */
+.ev-light-panel {
+  position: relative;
+  background-color: var(--ev-panel);
+  color: var(--ev-ink);
+  background-image:
+    linear-gradient(to right, rgba(12, 20, 15, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(12, 20, 15, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Fundo de pontinhos radiais para showcases */
+.ev-dot-grid {
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.11) 1px,
+    transparent 1px
+  );
+  background-size: 20px 20px;
+}
+
+/* Marcadores losangulares verdes nos cantos */
+.ev-diamond {
+  width: 7px;
+  height: 7px;
+  background-color: var(--ev-green);
+  transform: rotate(45deg);
+  box-shadow: 0 0 12px rgba(18, 204, 30, 0.8);
+}
+
+/* Destaque de texto em gradiente verde + sublinhado grosso */
+.ev-green-gradient-text {
+  background: linear-gradient(95deg, #5ef968 0%, #12cc1e 55%, #16b822 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ev-green-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.ev-green-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #12cc1e 0%, #5ef968 100%);
+  box-shadow: 0 0 18px rgba(18, 204, 30, 0.65);
+}
+
+/* Botão CTA principal em pílula com brilho esmeralda e seta circular escura */
+.ev-cta-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.875rem;
+  min-height: 58px;
+  padding: 0.5rem 1.75rem 0.5rem 0.625rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #32f23f 0%, #12cc1e 55%, #0da618 100%);
+  color: #051408;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  box-shadow:
+    0 12px 36px rgba(18, 204, 30, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms ease,
+    filter 220ms ease;
+}
+
+.ev-cta-pill:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 16px 46px rgba(18, 204, 30, 0.46),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.ev-cta-pill:active {
+  transform: translateY(0);
+}
+
+.ev-cta-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background-color: #07130b;
+  color: #24e832;
+  flex-shrink: 0;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ev-cta-pill:hover .ev-cta-arrow {
+  transform: translateX(3px);
+}
+
+/* Marquee cruzado diagonal */
+@keyframes ev-marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes ev-marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.ev-marquee-track-left {
+  display: flex;
+  width: max-content;
+  animation: ev-marquee-left 32s linear infinite;
+}
+
+.ev-marquee-track-right {
+  display: flex;
+  width: max-content;
+  animation: ev-marquee-right 36s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ev-marquee-track-left,
+  .ev-marquee-track-right {
+    animation: none;
+  }
+}
+
+/* Barras de waveform animadas sutis */
+@keyframes ev-wave {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.ev-wave-bar {
+  transform-origin: bottom;
+  animation: ev-wave 1.3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ev-wave-bar {
+    animation: none;
+  }
+}
