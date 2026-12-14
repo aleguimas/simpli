@@ -247,12 +247,13 @@ const EdicaoVideoIA = () => {
             />
           </div>
 
-          {/* CTA Pill principal + micro-provas */}
+          {/* CTA Pill principal + micro-provas (direto para o checkout) */}
           <div className="academy-rise academy-rise-3 mt-7 flex w-full flex-col items-center gap-4">
             <CtaPill
-              href="#oferta"
+              href={checkoutUrl}
               label="Quero as 22 aulas por R$ 47,00"
               location="hero_cta"
+              external
             />
             <TrustMicroBadges dark />
           </div>
@@ -371,9 +372,10 @@ const EdicaoVideoIA = () => {
 
           <div className="mt-14 flex flex-col items-center gap-3 text-center">
             <CtaPill
-              href="#oferta"
+              href={checkoutUrl}
               label="Quero acesso às 22 aulas por R$ 47,00"
               location="conteudo_cta"
+              external
             />
             <TrustMicroBadges dark={false} />
           </div>
@@ -760,20 +762,27 @@ const EdicaoVideoIA = () => {
               <strong className="font-bold text-[#0C140F]">
                 +R$ 19,90 na tela de checkout
               </strong>
-              , você leva também nosso app organizado com transições, overlays,
-              motion e impactos sonoros prontos para usar nos seus projetos.
+              , você desbloqueia o acesso real ao App com{" "}
+              <strong className="font-bold text-[#0C140F]">
+                73 efeitos prontos em 10 categorias
+              </strong>{" "}
+              + a{" "}
+              <strong className="font-bold text-[#0C140F]">
+                Skill Curador de Efeitos
+              </strong>{" "}
+              para Claude, Codex e Gemini.
             </p>
           </div>
 
           <div className="mt-10 space-y-5">
-            {/* Vitrine full-width interativa do App da Biblioteca de Efeitos */}
+            {/* Print real do App (Desktop e Mobile) */}
             <EffectsAppPreview />
 
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
               <div className="rounded-3xl border border-[#0C140F]/10 bg-white p-6 shadow-[0_12px_30px_rgba(12,20,15,0.06)]">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#0B9E15]">
-                    Sem pasta bagunçada
+                    Skill Curador de Efeitos
                   </span>
                   <span
                     className="flex h-9 w-9 items-center justify-center rounded-xl text-[#06170A]"
@@ -783,12 +792,14 @@ const EdicaoVideoIA = () => {
                   </span>
                 </div>
                 <h3 className="mt-4 text-xl font-bold text-[#0C140F]">
-                  Encontre o efeito certo em segundos
+                  A IA escolhe os efeitos certos para você
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#0C140F]/65">
-                  Chega de baixar gigas de arquivos sem nome no Drive. No App,
-                  tudo fica separado por categoria com pré-visualização rápida e
-                  comando pronto para usar direto no Claude + Remotion.
+                  Não precisa escolher entre os 73 efeitos na mão: instale a
+                  Skill Curador no seu agente (Claude, Codex ou Gemini) para ele
+                  analisar seu vídeo ou roteiro e recomendar exatamente quais
+                  efeitos aplicar e em qual momento — com prompt copiável em 1
+                  clique.
                 </p>
               </div>
 
@@ -797,12 +808,14 @@ const EdicaoVideoIA = () => {
                   +R$ 19,90 NO CHECKOUT
                 </span>
                 <h3 className="mt-3 text-xl font-bold text-white">
-                  Um clique na tela de pagamento
+                  73 efeitos em 10 categorias por um clique
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-white/70">
-                  Ao finalizar sua inscrição nas 22 aulas de R$ 47,00, basta
-                  marcar a caixinha opcional para liberar na hora o App com +70
-                  efeitos prontos e atualizações futuras.
+                  Camada sobre o vídeo (11), Atrás da pessoa (10), Motor HDR
+                  (10), Telas estilizadas (6), Dados e números (7), Produto e
+                  interface (7), Papel e desenho (6), Mapas e fluxos (6),
+                  Tipografia (4) e Movimentos de câmera (6). Basta marcar no
+                  checkout dos R$ 47,00.
                 </p>
               </div>
             </div>
