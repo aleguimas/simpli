@@ -21,6 +21,8 @@ const DEFAULT_KEYWORDS = "transformação digital, desenvolvimento web, agentes 
 const BASE_URL = "https://www.simpli.ia.br";
 const DEFAULT_OG_IMAGE = "https://www.simpli.ia.br/og-image.jpg";
 
+export const prerenderedSEO: { current: Required<Pick<SEOProps, "title" | "description" | "keywords" | "canonical" | "ogImage" | "ogTitle" | "ogDescription" | "ogType" | "noindex" | "nofollow">> & Pick<SEOProps, "structuredData"> | null } = { current: null };
+
 export const SEO = ({
   title,
   description = DEFAULT_DESCRIPTION,
@@ -59,6 +61,24 @@ export const SEO = ({
   };
   
   const canonicalUrl = getCanonicalUrl();
+
+  // No build (scripts/prerender.js) não há navegador: guarda as tags para
+  // que o HTML entregue pelo servidor já saia com elas.
+  if (typeof window === "undefined") {
+    prerenderedSEO.current = {
+      title: fullTitle,
+      description,
+      keywords,
+      canonical: canonicalUrl,
+      ogImage,
+      ogTitle: ogTitleFinal,
+      ogDescription: ogDescFinal,
+      ogType,
+      structuredData,
+      noindex,
+      nofollow,
+    };
+  }
 
   useEffect(() => {
     // Update document title

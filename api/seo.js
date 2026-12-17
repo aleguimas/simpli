@@ -210,11 +210,16 @@ function replaceMeta(html, replacements) {
   return out;
 }
 
+// dist/_app.html é o index.html sem o conteúdo da home (scripts/prerender.js).
 async function fetchIndexHtml() {
-  const indexPath =
-    process.env.INDEX_HTML_PATH ||
-    path.join(process.cwd(), 'dist', 'index.html');
-  return await fs.readFile(indexPath, 'utf8');
+  if (process.env.INDEX_HTML_PATH) {
+    return await fs.readFile(process.env.INDEX_HTML_PATH, 'utf8');
+  }
+  try {
+    return await fs.readFile(path.join(process.cwd(), 'dist', '_app.html'), 'utf8');
+  } catch {
+    return await fs.readFile(path.join(process.cwd(), 'dist', 'index.html'), 'utf8');
+  }
 }
 
 function injectArticleSnippet(html, text) {

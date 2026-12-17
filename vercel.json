@@ -70,11 +70,22 @@
       "destination": "https://agenticoffice.simpli.ia.br/simpli-branca.png"
     },
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/studio",
+      "destination": "/_app.html"
     }
   ],
   "redirects": [
+    {
+      "source": "/:path(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "simpli.ia.br"
+        }
+      ],
+      "destination": "https://www.simpli.ia.br/:path",
+      "permanent": true
+    },
     {
       "source": "/agenticoffice/",
       "destination": "/agenticoffice",

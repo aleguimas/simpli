@@ -5,6 +5,7 @@ User-agent: *
 Allow: /
 Disallow: /diagnostico/resultado
 Disallow: /api/
+Disallow: /_app.html
 
 # Sitemap
 Sitemap: https://www.simpli.ia.br/sitemap.xml
