@@ -36,11 +36,14 @@ import {
   onboardingSteps,
   stopwatchReceiptItems,
 } from "@/data/edicaoVideoIA";
+import {
+  PAGE_PATH,
+  courseSeo,
+  courseStructuredData,
+} from "@/data/edicaoVideoIASeo";
 import "@/components/edicao-video/edicao-video.css";
 
 const GREEN = "#12CC1E";
-const PAGE_PATH = "/edicao-de-video-com-ia";
-const PAGE_URL = `https://www.simpli.ia.br${PAGE_PATH}`;
 
 /**
  * O arquivo /ai-academy-logo-branca.png é quadrado (1:1) com margem
@@ -143,56 +146,12 @@ const EdicaoVideoIA = () => {
   const isMobile = useIsMobileLayout();
   const [checkoutUrl] = useState(getTrackedCheckoutUrl);
 
-  const courseSchema = {
-    "@context": "https://schema.org",
-    "@type": "Course",
-    "@id": `${PAGE_URL}#course`,
-    name: "Edição de Vídeos com IA (Claude Code + Remotion)",
-    description:
-      "22 aulas práticas (~2h31) da Simplí AI Academy para editar Reels 9:16, vídeos longos 16:9, Motion, Skills de marca e Avatar com voz clonada usando Claude Code e Remotion por R$ 47,00 — com adicional opcional de +R$ 19,90 no checkout para biblioteca com +70 efeitos e app.",
-    inLanguage: "pt-BR",
-    provider: {
-      "@type": "EducationalOrganization",
-      name: "Simplí AI Academy",
-      url: "https://www.simpli.ia.br/ai-academy",
-      logo: "https://www.simpli.ia.br/ai-academy-logo-branca.png",
-    },
-    hasCourseInstance: {
-      "@type": "CourseInstance",
-      courseMode: "online",
-      courseWorkload: "PT2H31M",
-    },
-    offers: {
-      "@type": "Offer",
-      name: "Edição de Vídeos com IA — 22 aulas",
-      price: "47.00",
-      priceCurrency: "BRL",
-      availability: "https://schema.org/InStock",
-      url: PAGE_URL,
-    },
-  };
-
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: courseFaqs.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: { "@type": "Answer", text: item.a },
-    })),
-  };
-
   return (
     <div className="academy ev-page min-h-screen">
       <SEO
-        title="Edição de Vídeos com IA (Claude + Remotion) — Simplí AI Academy"
-        description="Dirija o vídeo em português. O Claude edita, anima e entrega em minutos. 22 aulas práticas (~2h31) por R$ 47,00 — Reels em 5m34, 8 cortes com capas em 17m41, vídeos 16:9 em Motion e Avatar com voz clonada."
-        keywords="curso edição de vídeos com IA, edição de vídeo com Claude, Claude Code Remotion, vibe coding vídeo, criar reels com IA, avatar HeyGen voz clonada, Simplí AI Academy"
+        {...courseSeo}
         canonical={PAGE_PATH}
-        ogTitle="Edição de Vídeos com IA — 22 Aulas Práticas | Simplí AI Academy"
-        ogDescription="Dirija o vídeo em português e deixe o Claude editar no Remotion: 22 aulas práticas por R$ 47,00 + biblioteca de +70 efeitos opcional por +R$ 19,90 no checkout."
-        ogImage="https://www.simpli.ia.br/ai-academy-logo-branca.png"
-        structuredData={[courseSchema, faqSchema]}
+        structuredData={courseStructuredData}
       />
 
       {isMobile ? (

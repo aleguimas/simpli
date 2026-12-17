@@ -108,7 +108,7 @@ const MobileSalesPage = ({ checkoutUrl }: { checkoutUrl: string }) => {
       <main>
         <section id="topo" className="ev-dark-grid px-5 pb-10 pt-5 text-center">
           <p className="text-xs font-semibold text-white/60">
-            Simplí AI Academy
+            Curso de edição de vídeo com IA · Simplí AI Academy
           </p>
           <h1 className="mt-3 text-balance text-[1.9rem] font-bold leading-[1.1] tracking-tight text-white">
             Edite seus Reels{" "}
@@ -243,7 +243,7 @@ const MobileSalesPage = ({ checkoutUrl }: { checkoutUrl: string }) => {
           <div className="mt-8 flex items-center gap-4">
             <img
               src={courseInstructor.image}
-              alt=""
+              alt={courseInstructor.name}
               className="h-16 w-16 shrink-0 rounded-2xl object-cover"
               loading="lazy"
             />

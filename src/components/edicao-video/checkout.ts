@@ -3,7 +3,7 @@ import { getCheckoutUrl } from "@/data/edicaoVideoIA";
 
 // Parâmetros de campanha repassados ao checkout, para que a venda registrada
 // na Ticto mostre de qual anúncio a pessoa veio.
-const CAMPAIGN_PARAMS = [
+export const CAMPAIGN_PARAMS = [
   "utm_source",
   "utm_medium",
   "utm_campaign",

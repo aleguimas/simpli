@@ -89,6 +89,12 @@ const SiteFooter = () => {
                   {link.label}
                 </Link>
               ))}
+              <Link
+                to="/edicao-de-video-com-ia"
+                className="min-h-[36px] flex items-center transition active:opacity-70 hover:text-white touch-manipulation"
+              >
+                Curso de edição de vídeo com IA
+              </Link>
             </div>
           </div>
           <div>
