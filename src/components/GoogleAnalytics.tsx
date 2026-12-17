@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 
 declare global {
@@ -19,8 +19,12 @@ const GA_MEASUREMENT_ID = "G-J4VGVQG24C";
 
 export const GoogleAnalytics = () => {
   const location = useLocation();
+  const initialKey = useRef(location.key);
 
   useEffect(() => {
+    // A primeira página já é contada pelo gtag('config') do index.html.
+    if (location.key === initialKey.current) return;
+
     // Rastrear mudanças de página (importante para SPAs)
     if (typeof window.gtag !== "undefined") {
       window.gtag("config", GA_MEASUREMENT_ID, {

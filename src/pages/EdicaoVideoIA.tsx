@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowRight,
   Check,
@@ -12,12 +12,16 @@ import {
   X,
 } from "lucide-react";
 import { SEO } from "@/components/SEO";
-import { pushToDataLayer } from "@/components/GoogleTagManager";
 import YouTubeHeroPlayer from "@/components/edicao-video/YouTubeHeroPlayer";
 import WorkflowPipeline from "@/components/edicao-video/WorkflowPipeline";
 import ChapterShowcase from "@/components/edicao-video/ChapterShowcase";
 import AudienceAccordionStrip from "@/components/edicao-video/AudienceAccordionStrip";
 import EffectsAppPreview from "@/components/edicao-video/EffectsAppPreview";
+import MobileSalesPage from "@/components/edicao-video/MobileSalesPage";
+import {
+  getTrackedCheckoutUrl,
+  trackCheckoutClick,
+} from "@/components/edicao-video/checkout";
 import {
   COURSE_WHATSAPP_SUPORTE,
   COURSE_YOUTUBE_URL_OR_ID,
@@ -26,7 +30,6 @@ import {
   courseInstructor,
   courseOffer,
   courseRequirements,
-  getCheckoutUrl,
   marqueeBottomItems,
   marqueeTopItems,
   offerBreakdownBars,
@@ -73,13 +76,20 @@ const AcademyLogo = ({
   );
 };
 
-const trackCheckoutClick = (location: string) => {
-  pushToDataLayer({
-    event: "edicao_video_ia_checkout_click",
-    click_location: location,
-    value: 47,
-    currency: "BRL",
-  });
+// Abaixo de 768px a página usa uma versão própria, mais curta (MobileSalesPage).
+const MOBILE_QUERY = "(max-width: 767px)";
+
+const useIsMobileLayout = () => {
+  const [isMobile, setIsMobile] = useState(
+    () => window.matchMedia(MOBILE_QUERY).matches,
+  );
+  useEffect(() => {
+    const media = window.matchMedia(MOBILE_QUERY);
+    const update = () => setIsMobile(media.matches);
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+  return isMobile;
 };
 
 const CtaPill = ({
@@ -130,7 +140,8 @@ const TrustMicroBadges = ({ dark = true }: { dark?: boolean }) => (
 
 const EdicaoVideoIA = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const checkoutUrl = getCheckoutUrl();
+  const isMobile = useIsMobileLayout();
+  const [checkoutUrl] = useState(getTrackedCheckoutUrl);
 
   const courseSchema = {
     "@context": "https://schema.org",
@@ -183,6 +194,11 @@ const EdicaoVideoIA = () => {
         ogImage="https://www.simpli.ia.br/ai-academy-logo-branca.png"
         structuredData={[courseSchema, faqSchema]}
       />
+
+      {isMobile ? (
+        <MobileSalesPage checkoutUrl={checkoutUrl} />
+      ) : (
+      <>
 
       {/* ================================================================ */}
       {/* 1. HERO (#topo) — Dark Grid, Sem Navbar, Headline + YouTube 16:9 */}
@@ -1347,6 +1363,8 @@ const EdicaoVideoIA = () => {
           </p>
         </div>
       </footer>
+      </>
+      )}
     </div>
   );
 };
