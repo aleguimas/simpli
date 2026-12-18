@@ -29,6 +29,7 @@ import {
   courseFaqs,
   courseInstructor,
   courseOffer,
+  coursePrice,
   courseRequirements,
   marqueeBottomItems,
   marqueeTopItems,
@@ -132,7 +133,7 @@ const TrustMicroBadges = ({ dark = true }: { dark?: boolean }) => (
   >
     <span className="inline-flex items-center gap-1.5">
       <Lock size={13} style={{ color: GREEN }} aria-hidden="true" />
-      22 aulas (2h31) · Acesso imediato
+      22 aulas (2h31) · {coursePrice.access} de acesso
     </span>
     <span className="inline-flex items-center gap-1.5">
       <ShieldCheck size={13} style={{ color: GREEN }} aria-hidden="true" />
@@ -831,7 +832,7 @@ const EdicaoVideoIA = () => {
           <div className="text-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#12CC1E]/30 bg-[#12CC1E]/10 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#86efac]">
               <Sparkles size={12} style={{ color: GREEN }} aria-hidden="true" />
-              Inscrição aberta · Acesso imediato
+              Inscrição aberta · {coursePrice.access} de acesso
             </span>
             <h2 className="mt-4 text-balance text-3xl font-bold leading-tight text-white sm:text-4xl md:text-[2.75rem]">
               22 aulas práticas.{" "}
@@ -864,13 +865,16 @@ const EdicaoVideoIA = () => {
               </div>
               <div className="rounded-2xl border border-[#12CC1E]/55 bg-[#12CC1E]/10 p-4 text-center shadow-[0_0_24px_rgba(18,204,30,0.14)]">
                 <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#86efac]">
-                  Pagamento único
+                  De <s>{coursePrice.anchor}</s> por
                 </p>
                 <p
                   className="tabular mt-1.5 text-2xl font-extrabold"
                   style={{ color: GREEN }}
                 >
-                  R$ 47,00
+                  {coursePrice.cash}
+                </p>
+                <p className="mt-1 text-xs text-white/70">
+                  à vista ou {coursePrice.installments}
                 </p>
               </div>
               <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-center">
@@ -1257,6 +1261,9 @@ const EdicaoVideoIA = () => {
           </div>
 
           <div className="mt-14 flex flex-col items-center text-center">
+            <p className="mb-1 text-lg text-white/60">
+              De <s>{coursePrice.anchor}</s> por
+            </p>
             <div className="flex items-baseline justify-center gap-1">
               <span className="text-2xl font-bold text-white/75">R$</span>
               <span className="ev-green-gradient-text tabular text-6xl font-extrabold tracking-tight sm:text-7xl">
@@ -1265,7 +1272,15 @@ const EdicaoVideoIA = () => {
               <span className="ev-green-gradient-text tabular text-3xl font-extrabold">
                 ,00
               </span>
+              <span className="ml-2 text-xl font-bold text-white/75">à vista</span>
             </div>
+            <p className="mt-2 text-lg font-semibold text-white">
+              ou {coursePrice.installments} no cartão
+            </p>
+            <p className="mt-1 text-xs text-white/50">
+              À vista no Pix ou no cartão. Parcelado com juros: total de{" "}
+              {coursePrice.installmentsTotal}.
+            </p>
 
             <span
               className="mt-3 inline-flex items-center gap-1.5 rounded-full px-4 py-1 font-mono text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#051408]"

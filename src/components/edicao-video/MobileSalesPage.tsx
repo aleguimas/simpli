@@ -13,6 +13,7 @@ import {
   courseFaqs,
   courseInstructor,
   courseModuleChapters,
+  coursePrice,
   extractYouTubeId,
 } from "@/data/edicaoVideoIA";
 import { trackCheckoutClick } from "./checkout";
@@ -55,7 +56,7 @@ const included = [
   "22 aulas práticas (2h31), com projetos reais",
   "Passo a passo da instalação, sem programar",
   "Reels, vídeos longos, avatar e voz clonada",
-  "Acesso imediato e pagamento único",
+  "Acesso imediato por 6 meses, sem mensalidade",
 ];
 
 const BuyButton = ({
@@ -141,9 +142,12 @@ const MobileSalesPage = ({ checkoutUrl }: { checkoutUrl: string }) => {
               label="Quero o curso por R$ 47"
             />
           </div>
-          <p className="mt-3 text-sm text-white/70">
-            Pagamento único · 7 dias de garantia
+          <p className="mt-3 text-sm text-white/80">
+            De <s className="text-white/50">{coursePrice.anchor}</s> por{" "}
+            <strong className="text-white">{coursePrice.cashShort} à vista</strong>{" "}
+            ou {coursePrice.installments}
           </p>
+          <p className="mt-1 text-sm text-white/70">7 dias de garantia</p>
           <p className="mt-2 inline-flex items-center gap-2 text-sm text-white/70">
             <Laptop size={16} className="shrink-0 text-[#12CC1E]" aria-hidden="true" />
             Compre pelo celular, edite no computador
@@ -286,8 +290,19 @@ const MobileSalesPage = ({ checkoutUrl }: { checkoutUrl: string }) => {
           <h2 className="text-balance text-2xl font-bold leading-tight text-[#0C140F]">
             Curso Edição de Vídeos com IA
           </h2>
-          <p className="tabular mt-3 text-5xl font-extrabold text-[#0B8F14]">
-            R$ 47
+          <p className="mt-3 text-base text-[#0C140F]/60">
+            De <s>{coursePrice.anchor}</s> por
+          </p>
+          <p className="tabular text-5xl font-extrabold text-[#0B8F14]">
+            {coursePrice.cashShort}
+            <span className="ml-2 text-lg font-bold text-[#0C140F]/70">à vista</span>
+          </p>
+          <p className="mt-1 text-base font-semibold text-[#0C140F]">
+            ou {coursePrice.installments} no cartão
+          </p>
+          <p className="mt-1 text-xs text-[#0C140F]/55">
+            À vista no Pix ou no cartão. Parcelado com juros: total de{" "}
+            {coursePrice.installmentsTotal}.
           </p>
           <ul className="mt-5 space-y-3 text-base text-[#0C140F]">
             {included.map((item) => (
@@ -308,6 +323,10 @@ const MobileSalesPage = ({ checkoutUrl }: { checkoutUrl: string }) => {
           <p className="mt-4 flex gap-3 text-sm leading-relaxed text-[#0C140F]/75">
             <ShieldCheck size={20} className="shrink-0 text-[#0B8F14]" aria-hidden="true" />
             Não gostou em 7 dias? Devolvemos 100% do valor.
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-[#0C140F]/75">
+            O Pix libera o acesso na hora. Se o cartão for recusado, é só pagar
+            pelo Pix.
           </p>
           <p className="mt-3 text-sm leading-relaxed text-[#0C140F]/75">
             Opcional no checkout: biblioteca com mais de 70 efeitos prontos por

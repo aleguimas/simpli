@@ -98,7 +98,7 @@ export const marqueeBottomItems = [
   { text: "CRONÔMETRO REAL EM TELA", tag: "AO VIVO" },
   { text: "SKILL DE IDENTIDADE DA MARCA", tag: "REPLICÁVEL" },
   { text: "+70 EFEITOS PRONTOS NO CHECKOUT", tag: "+R$ 19,90" },
-  { text: "PAGAMENTO ÚNICO", tag: "R$ 47,00" },
+  { text: "DE R$ 97,90 POR", tag: "R$ 47,00" },
 ];
 
 /** Fluxo interativo real de Vibe Coding para Vídeo (Aula 3 + Módulo 2) */
@@ -668,8 +668,24 @@ export const offerBreakdownBars = [
   },
 ];
 
+/**
+ * Preço do curso, igual ao checkout da Ticto (oferta O593590E7):
+ * ancoragem R$ 97,90, R$ 47,00 à vista (Pix ou cartão) ou 9x de R$ 6,17
+ * no cartão com juros pagos pelo cliente (total R$ 55,53).
+ * Se mudar na Ticto, mude aqui.
+ */
+export const coursePrice = {
+  anchor: "R$ 97,90",
+  cash: "R$ 47,00",
+  cashShort: "R$ 47",
+  installments: "9x de R$ 6,17",
+  installmentsTotal: "R$ 55,53",
+  /** Tempo de acesso na área de membros da Ticto (oferta O593590E7). */
+  access: "6 meses",
+};
+
 export const courseOffer = {
-  badge: "PAGAMENTO ÚNICO · 22 AULAS (2H31) · ACESSO IMEDIATO",
+  badge: "SEM MENSALIDADE · 22 AULAS (2H31) · 6 MESES DE ACESSO",
   name: "Edição de Vídeos com IA",
   subtitle:
     "Todas as 22 aulas práticas (Módulos 1, 2 e 3) para dominar edição 9:16, 16:9, Motion, Skills de marca e Avatar com Claude Code + Remotion.",
@@ -686,6 +702,14 @@ export const courseOffer = {
 };
 
 export const courseFaqs = [
+  {
+    q: "Por quanto tempo tenho acesso às aulas?",
+    a: "Você tem 6 meses de acesso às 22 aulas, liberado na hora depois do pagamento. Dá para assistir quantas vezes quiser nesse período, e as skills e o projeto que você monta no seu computador continuam seus depois disso.",
+  },
+  {
+    q: "Quais as formas de pagamento? Posso parcelar?",
+    a: "Sim. São R$ 47,00 à vista no Pix ou no cartão, ou em até 9x de R$ 6,17 no cartão (total de R$ 55,53 com os juros do parcelamento). O Pix libera o acesso na hora. Se o cartão for recusado, volte e pague pelo Pix.",
+  },
   {
     q: "Preciso saber programar para usar Claude Code e Remotion?",
     a: "Não. O curso inteiro é baseado em Vibe Coding: você atua como diretor do vídeo e conversa com o Claude em português. O próprio Claude instala o Remotion, lê os brutos, escreve o código de edição, aplica a identidade visual e abre a prévia no Studio para você aprovar.",
