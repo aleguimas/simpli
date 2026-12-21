@@ -43,47 +43,12 @@
   background-size: 40px 40px;
 }
 
-/* Fundo de pontinhos radiais para showcases */
-.ev-dot-grid {
-  background-image: radial-gradient(
-    rgba(255, 255, 255, 0.11) 1px,
-    transparent 1px
-  );
-  background-size: 20px 20px;
-}
-
-/* Marcadores losangulares verdes nos cantos */
-.ev-diamond {
-  width: 7px;
-  height: 7px;
-  background-color: var(--ev-green);
-  transform: rotate(45deg);
-  box-shadow: 0 0 12px rgba(18, 204, 30, 0.8);
-}
-
-/* Destaque de texto em gradiente verde + sublinhado grosso */
+/* Destaque de texto em gradiente verde */
 .ev-green-gradient-text {
   background: linear-gradient(95deg, #5ef968 0%, #12cc1e 55%, #16b822 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-}
-
-.ev-green-underline {
-  position: relative;
-  display: inline-block;
-}
-
-.ev-green-underline::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -4px;
-  height: 4px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #12cc1e 0%, #5ef968 100%);
-  box-shadow: 0 0 18px rgba(18, 204, 30, 0.65);
 }
 
 /* Botão CTA principal em pílula com brilho esmeralda e seta circular escura */
@@ -138,64 +103,4 @@
 
 .ev-cta-pill:hover .ev-cta-arrow {
   transform: translateX(3px);
-}
-
-/* Marquee cruzado diagonal */
-@keyframes ev-marquee-left {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-@keyframes ev-marquee-right {
-  0% {
-    transform: translate3d(-50%, 0, 0);
-  }
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-.ev-marquee-track-left {
-  display: flex;
-  width: max-content;
-  animation: ev-marquee-left 32s linear infinite;
-}
-
-.ev-marquee-track-right {
-  display: flex;
-  width: max-content;
-  animation: ev-marquee-right 36s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ev-marquee-track-left,
-  .ev-marquee-track-right {
-    animation: none;
-  }
-}
-
-/* Barras de waveform animadas sutis */
-@keyframes ev-wave {
-  0%,
-  100% {
-    transform: scaleY(0.35);
-  }
-  50% {
-    transform: scaleY(1);
-  }
-}
-
-.ev-wave-bar {
-  transform-origin: bottom;
-  animation: ev-wave 1.3s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ev-wave-bar {
-    animation: none;
-  }
 }

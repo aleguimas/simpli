@@ -122,18 +122,16 @@ async function main() {
       write(path, applySeo(template, seo, { content: `<div id="conteudo-inicial">${markup}</div>` }))
     }
 
-    // Página do curso: no build sai a versão de celular, que é por onde chega o
-    // tráfego dos anúncios; no computador ela fica oculta até o React montar a
-    // versão completa.
+    // Página do curso: além do conteúdo, repassa a campanha do anúncio ao checkout.
     {
-      const { default: MobileSalesPage } = await load('/src/components/edicao-video/MobileSalesPage.tsx')
+      const { default: SalesPage } = await load('/src/components/edicao-video/SalesPage.tsx')
       const { getTrackedCheckoutUrl, CAMPAIGN_PARAMS } = await load('/src/components/edicao-video/checkout.ts')
       const { courseSeo, courseStructuredData, PAGE_PATH } = await load('/src/data/edicaoVideoIASeo.ts')
       const { markup, seo } = render(
         PAGE_PATH,
         h(Fragment, null,
           h(SEO, { ...courseSeo, canonical: PAGE_PATH, structuredData: courseStructuredData }),
-          h(MobileSalesPage, { checkoutUrl: getTrackedCheckoutUrl() })),
+          h(SalesPage, { checkoutUrl: getTrackedCheckoutUrl() })),
       )
       // O player só entra com o React, para não carregar o YouTube duas vezes.
       const content = markup.replace(/<iframe[\s\S]*?<\/iframe>/g, '')
@@ -144,7 +142,6 @@ async function main() {
         extraHead: [
           '<meta property="og:image:width" content="1200" />',
           '<meta property="og:image:height" content="630" />',
-          '<style>@media (min-width:768px){#conteudo-inicial{visibility:hidden}}</style>',
         ],
         extraBody: campaignScript,
       }))

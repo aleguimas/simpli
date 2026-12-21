@@ -1,0 +1,401 @@
+import { useEffect, useRef, useState, type RefObject } from "react";
+import {
+  ArrowRight,
+  Bot,
+  Check,
+  ChevronDown,
+  Laptop,
+  MessageCircle,
+  Play,
+  ShieldCheck,
+} from "lucide-react";
+import {
+  COURSE_WHATSAPP_LINK_NO_COMPUTADOR,
+  COURSE_YOUTUBE_ID,
+  courseFaqs,
+  courseInstructor,
+  coursePrice,
+} from "@/data/edicaoVideoIA";
+import { trackCheckoutClick } from "./checkout";
+import DemoVideo from "./DemoVideo";
+
+/*
+ * Página única para celular e computador. Quem chega vem de anúncio e não é
+ * técnico: nada de nome de programa fora das dúvidas.
+ */
+
+const cuts = [1, 2, 3, 4, 5, 6];
+
+const steps = [
+  {
+    title: "Você grava",
+    text: "Do jeito que sair do celular, com erro e tudo.",
+  },
+  {
+    title: "Você pede",
+    text: "“Corta os erros, põe um título e coloca a minha marca.”",
+  },
+  {
+    title: "A IA edita",
+    text: "Quer mudar algo? É só pedir de novo, como numa conversa.",
+  },
+];
+
+const learn = [
+  "Deixar tudo pronto no computador, com passo a passo de 29 minutos",
+  "Editar Reels com título, destaques e a cara da sua marca",
+  "Transformar uma palestra, aula ou live em vários cortes",
+  "Criar capa e texto do post junto com o vídeo",
+  "Fazer vídeos com avatar e com a sua voz, sem gravar",
+];
+
+const included = [
+  "22 aulas curtas (2h31 no total)",
+  `${coursePrice.access} de acesso, sem mensalidade do curso`,
+  "7 dias para pedir o dinheiro de volta",
+];
+
+const BuyButton = ({
+  href,
+  location,
+  innerRef,
+}: {
+  href: string;
+  location: string;
+  innerRef?: RefObject<HTMLAnchorElement>;
+}) => (
+  // Abre na mesma aba: navegadores internos (TikTok, Instagram) podem
+  // bloquear a abertura de uma nova.
+  <a
+    ref={innerRef}
+    href={href}
+    onClick={() => trackCheckoutClick(location)}
+    className="ev-cta-pill w-full md:w-auto"
+  >
+    <span className="ev-cta-arrow" aria-hidden="true">
+      <ArrowRight size={18} strokeWidth={2.5} />
+    </span>
+    <span className="whitespace-nowrap">Quero o curso por {coursePrice.cashShort}</span>
+  </a>
+);
+
+// O YouTube só carrega se a pessoa quiser assistir.
+const FullPresentation = () => {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="aspect-video w-full overflow-hidden rounded-2xl border border-white/15 bg-black">
+      {open ? (
+        <iframe
+          src={`https://www.youtube.com/embed/${COURSE_YOUTUBE_ID}?rel=0&playsinline=1&autoplay=1`}
+          title="Apresentação do curso Edição de Vídeos com IA"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+          className="h-full w-full border-0"
+        />
+      ) : (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="relative block h-full w-full"
+          aria-label="Assistir à apresentação do curso"
+        >
+          <img
+            src={`https://i.ytimg.com/vi/${COURSE_YOUTUBE_ID}/hqdefault.jpg`}
+            alt=""
+            loading="lazy"
+            className="h-full w-full object-cover"
+          />
+          <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#12CC1E] text-[#051408]">
+            <Play size={26} fill="currentColor" className="ml-1" aria-hidden="true" />
+          </span>
+        </button>
+      )}
+    </div>
+  );
+};
+
+const SalesPage = ({ checkoutUrl }: { checkoutUrl: string }) => {
+  const heroCtaRef = useRef<HTMLAnchorElement>(null);
+  const offerCtaRef = useRef<HTMLAnchorElement>(null);
+  const [showBar, setShowBar] = useState(false);
+
+  // A barra fixa só aparece quando nenhum dos botões principais está na tela.
+  useEffect(() => {
+    const visible = new Map<Element, boolean>();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e) => visible.set(e.target, e.isIntersecting));
+      setShowBar(![...visible.values()].some(Boolean));
+    });
+    [heroCtaRef.current, offerCtaRef.current].forEach((el) => {
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <>
+      <main>
+        <section id="topo" className="ev-dark-grid px-5 pb-10 pt-6 md:py-16">
+          <div className="mx-auto max-w-5xl md:grid md:grid-cols-[1fr_320px] md:items-center md:gap-x-16">
+            <div className="text-center md:self-end md:text-left">
+              <h1 className="text-balance text-[1.9rem] font-bold leading-[1.1] tracking-tight text-white md:text-5xl">
+                Edite seus vídeos{" "}
+                <span className="ev-green-gradient-text">
+                  só conversando com a IA
+                </span>
+              </h1>
+              <p className="mx-auto mt-3 max-w-md text-balance text-base leading-snug text-white/80 md:mx-0 md:mt-5 md:text-xl">
+                Sem CapCut e sem programar. Você pede em português e ela monta o
+                vídeo.
+              </p>
+            </div>
+
+            <div className="mt-5 md:col-start-2 md:row-span-2 md:row-start-1 md:mt-0">
+              <DemoVideo />
+            </div>
+
+            <div className="mt-5 text-center md:mt-8 md:self-start md:text-left">
+              <BuyButton innerRef={heroCtaRef} href={checkoutUrl} location="hero_cta" />
+              <p className="mt-3 text-sm text-white/80 md:text-base">
+                De <s className="text-white/60">{coursePrice.anchor}</s> por{" "}
+                <strong className="text-white">{coursePrice.cashShort} à vista</strong>{" "}
+                ou {coursePrice.installments}
+              </p>
+              <p className="mt-1 text-sm text-white/80 md:text-base">
+                Não gostou em 7 dias? Devolvemos o dinheiro.
+              </p>
+              <p className="mt-1 text-sm text-white/80 md:text-base">
+                Compre pelo celular e edite no computador.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="ev-light-panel px-5 py-10 md:py-16">
+          <div className="mx-auto max-w-5xl">
+            <h2 className="text-balance text-2xl font-bold leading-tight text-[#0C140F] md:text-4xl">
+              Eu gravei assim.{" "}
+              <span className="block">A IA entregou assim.</span>
+            </h2>
+            <div className="mt-5 grid grid-cols-[1.35fr_1fr] items-end gap-3 md:max-w-2xl md:gap-6">
+              <figure>
+                <img
+                  src="/edicao-video/antes.jpg"
+                  alt="Gravação original, na horizontal, sem nenhuma edição"
+                  width={720}
+                  height={405}
+                  loading="lazy"
+                  className="h-auto w-full rounded-xl"
+                />
+                <figcaption className="mt-2 text-sm text-[#0C140F]/75">
+                  Gravação do celular
+                </figcaption>
+              </figure>
+              <figure>
+                <img
+                  src="/edicao-video/demonstracao.jpg"
+                  alt="O mesmo vídeo na vertical, com zoom e título"
+                  width={480}
+                  height={854}
+                  loading="lazy"
+                  className="h-auto w-full rounded-xl"
+                />
+                <figcaption className="mt-2 text-sm font-semibold text-[#0B7A13]">
+                  Editado pela IA
+                </figcaption>
+              </figure>
+            </div>
+
+            <h3 className="mt-10 text-balance text-xl font-bold leading-tight text-[#0C140F] md:text-2xl">
+              Uma palestra virou 11 vídeos em 45 minutos
+            </h3>
+            <p className="mt-2 text-base text-[#0C140F]/75">
+              Com capa e texto do post. O tempo foi cronometrado na aula.
+            </p>
+            <div className="-mx-5 mt-4 flex snap-x gap-3 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-6 md:px-0">
+              {cuts.map((n) => (
+                <img
+                  key={n}
+                  src={`/edicao-video/corte-${n}.jpg`}
+                  alt={`Capa de um dos cortes da palestra, exemplo ${n}`}
+                  width={292}
+                  height={520}
+                  loading="lazy"
+                  className="h-auto w-32 shrink-0 snap-start rounded-xl md:w-full"
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="fluxo" className="ev-dark-grid px-5 py-10 md:py-16">
+          <div className="mx-auto max-w-5xl md:grid md:grid-cols-2 md:items-center md:gap-16">
+            <div>
+              <h2 className="text-2xl font-bold leading-tight text-white md:text-4xl">
+                Funciona como uma conversa
+              </h2>
+              <ol className="mt-5 space-y-5">
+                {steps.map((step, i) => (
+                  <li key={step.title} className="flex gap-4">
+                    <span className="tabular flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#12CC1E] text-sm font-bold text-[#051408]">
+                      {i + 1}
+                    </span>
+                    <div>
+                      <h3 className="text-lg font-bold text-white">{step.title}</h3>
+                      <p className="mt-1 text-base leading-relaxed text-white/80">
+                        {step.text}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className="mt-8 md:mt-0">
+              <p className="mb-3 text-base text-white/80">
+                Quer ver com calma? O Guimas explica o curso:
+              </p>
+              <FullPresentation />
+            </div>
+          </div>
+        </section>
+
+        <section id="conteudo" className="ev-light-panel px-5 py-10 md:py-16">
+          <div className="mx-auto max-w-5xl md:grid md:grid-cols-2 md:gap-16">
+            <div>
+              <h2 className="text-2xl font-bold leading-tight text-[#0C140F] md:text-4xl">
+                O que você vai saber fazer
+              </h2>
+              <ul className="mt-5 space-y-4 text-base text-[#0C140F]">
+                {learn.map((item) => (
+                  <li key={item} className="flex gap-3">
+                    <Check size={20} strokeWidth={3} className="mt-0.5 shrink-0 text-[#0B8F14]" aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8 flex items-center gap-4">
+                <img
+                  src={courseInstructor.image}
+                  alt={courseInstructor.name}
+                  className="h-16 w-16 shrink-0 rounded-2xl object-cover"
+                  loading="lazy"
+                />
+                <p className="text-sm leading-relaxed text-[#0C140F]/75">
+                  <strong className="block text-base text-[#0C140F]">
+                    Quem ensina: Guimas
+                  </strong>
+                  Sócio da Simplí. Edita vídeos reais de clientes na sua frente.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-10 rounded-2xl border border-[#0C140F]/15 bg-white p-5 md:mt-0 md:self-start md:p-7">
+              <h2 className="text-xl font-bold text-[#0C140F]">
+                Do que você precisa
+              </h2>
+              <ul className="mt-4 space-y-4 text-base text-[#0C140F]">
+                <li className="flex gap-3">
+                  <Laptop size={20} className="mt-0.5 shrink-0 text-[#0B8F14]" aria-hidden="true" />
+                  <span>
+                    <strong>Um computador comum.</strong> Você pode comprar agora
+                    pelo celular e editar depois no computador.
+                  </span>
+                </li>
+                <li className="flex gap-3">
+                  <Bot size={20} className="mt-0.5 shrink-0 text-[#0B8F14]" aria-hidden="true" />
+                  <span>
+                    <strong>Uma assinatura do Claude</strong>, a IA que edita os
+                    vídeos: US$ 20 por mês, paga direto a eles.
+                  </span>
+                </li>
+              </ul>
+              <a
+                href={COURSE_WHATSAPP_LINK_NO_COMPUTADOR}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-5 flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#0C140F]/25 px-4 text-sm font-semibold text-[#0C140F]"
+              >
+                <MessageCircle size={18} className="shrink-0" aria-hidden="true" />
+                Pedir o link no WhatsApp
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* O id "oferta" é usado no GTM pela tag "GA4 - ver_oferta". */}
+        <section id="oferta" className="ev-dark-grid px-5 py-10 md:py-16">
+          <div className="mx-auto max-w-xl md:text-center">
+            <h2 className="text-balance text-2xl font-bold leading-tight text-white md:text-4xl">
+              Comece hoje por menos que um único vídeo de editor
+            </h2>
+            <p className="mt-4 text-base text-white/75">
+              De <s>{coursePrice.anchor}</s> por
+            </p>
+            <p className="tabular text-6xl font-extrabold text-[#24E832]">
+              {coursePrice.cashShort}
+              <span className="ml-2 text-lg font-bold text-white/80">à vista</span>
+            </p>
+            <p className="mt-1 text-base font-semibold text-white">
+              ou {coursePrice.installments} no cartão
+            </p>
+            <p className="mt-1 text-xs text-white/70">
+              Parcelado com juros: total de {coursePrice.installmentsTotal}.
+            </p>
+            <ul className="mt-5 space-y-3 text-base text-white/90 md:inline-block md:text-left">
+              {included.map((item) => (
+                <li key={item} className="flex gap-3">
+                  <Check size={20} strokeWidth={3} className="mt-0.5 shrink-0 text-[#12CC1E]" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6">
+              <BuyButton innerRef={offerCtaRef} href={checkoutUrl} location="offer_card" />
+            </div>
+            <p className="mt-4 flex gap-3 text-sm leading-relaxed text-white/80 md:justify-center">
+              <ShieldCheck size={20} className="shrink-0 text-[#12CC1E]" aria-hidden="true" />
+              No Pix, o acesso é liberado na hora.
+            </p>
+          </div>
+        </section>
+
+        <section id="perguntas" className="ev-light-panel px-5 py-10 md:py-16">
+          <div className="mx-auto max-w-3xl">
+            <h2 className="text-2xl font-bold leading-tight text-[#0C140F] md:text-4xl">
+              Dúvidas
+            </h2>
+            <div className="mt-4 divide-y divide-[#0C140F]/15">
+              {courseFaqs.map((item) => (
+                <details key={item.q} className="group">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-4 text-base font-semibold text-[#0C140F] [&::-webkit-details-marker]:hidden">
+                    {item.q}
+                    <ChevronDown
+                      size={20}
+                      className="shrink-0 text-[#0B8F14] transition-transform group-open:rotate-180"
+                      aria-hidden="true"
+                    />
+                  </summary>
+                  <p className="pb-4 text-base leading-relaxed text-[#0C140F]/75">
+                    {item.a}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="bg-[#070D09] px-5 pb-28 pt-6 text-center text-xs text-white/70">
+        © {new Date().getFullYear()} Simplí AI Academy
+      </footer>
+
+      {showBar && (
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#070D09] px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 text-center">
+          <BuyButton href={checkoutUrl} location="sticky_mobile" />
+        </div>
+      )}
+    </>
+  );
+};
+
+export default SalesPage;

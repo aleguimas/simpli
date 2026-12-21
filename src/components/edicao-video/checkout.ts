@@ -1,5 +1,5 @@
 import { pushToDataLayer } from "@/components/GoogleTagManager";
-import { getCheckoutUrl } from "@/data/edicaoVideoIA";
+import { CHECKOUT_URL } from "@/data/edicaoVideoIA";
 
 // Parâmetros de campanha repassados ao checkout, para que a venda registrada
 // na Ticto mostre de qual anúncio a pessoa veio.
@@ -17,7 +17,7 @@ export const CAMPAIGN_PARAMS = [
 ];
 
 export const getTrackedCheckoutUrl = () => {
-  const base = getCheckoutUrl();
+  const base = CHECKOUT_URL;
   if (typeof window === "undefined") return base;
 
   const incoming = new URLSearchParams(window.location.search);

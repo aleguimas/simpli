@@ -10,7 +10,7 @@ const SITE_URL = "https://www.simpli.ia.br";
 export const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const description =
-  "Aprenda a editar Reels e vídeos longos conversando com a IA, em português e sem programar. 22 aulas práticas com Claude e Remotion por R$ 47.";
+  "Edite seus vídeos só conversando com a IA, em português. Sem CapCut e sem programar. Curso com 22 aulas práticas por R$ 47.";
 
 // O componente SEO acrescenta " | Simplí" ao título.
 export const courseSeo = {
