@@ -46,7 +46,22 @@ const learn = [
   "Editar Reels com título, destaques e a cara da sua marca",
   "Transformar uma palestra, aula ou live em vários cortes",
   "Criar capa e texto do post junto com o vídeo",
-  "Fazer vídeos com avatar e com a sua voz, sem gravar",
+  "Criar o seu avatar, clonar a sua voz e dar vida a ele com o HeyGen",
+];
+
+const avatarSteps = [
+  {
+    title: "Uma foto sua vira o avatar",
+    text: "Para começar, ele fala com uma voz grátis.",
+  },
+  {
+    title: "O HeyGen dá vida a ele",
+    text: "Boca, olhar e gestos se mexem junto com a fala.",
+  },
+  {
+    title: "Você clona a sua voz",
+    text: "E o avatar passa a falar com a sua voz, sem você gravar.",
+  },
 ];
 
 const included = [
@@ -146,7 +161,7 @@ const SalesPage = ({ checkoutUrl }: { checkoutUrl: string }) => {
               </h1>
               <p className="mx-auto mt-3 max-w-md text-balance text-base leading-snug text-white/80 md:mx-0 md:mt-5 md:text-xl">
                 Sem CapCut e sem programar. Você pede em português e ela monta o
-                vídeo.
+                vídeo, até com um avatar seu falando com a sua voz.
               </p>
             </div>
 
@@ -163,9 +178,6 @@ const SalesPage = ({ checkoutUrl }: { checkoutUrl: string }) => {
               </p>
               <p className="mt-1 text-sm text-white/80 md:text-base">
                 Não gostou em 7 dias? Devolvemos o dinheiro.
-              </p>
-              <p className="mt-1 text-sm text-white/80 md:text-base">
-                Compre pelo celular e edite no computador.
               </p>
             </div>
           </div>
@@ -224,6 +236,39 @@ const SalesPage = ({ checkoutUrl }: { checkoutUrl: string }) => {
                   className="h-auto w-32 shrink-0 snap-start rounded-xl md:w-full"
                 />
               ))}
+            </div>
+
+            <div className="mt-12 md:grid md:grid-cols-[1fr_320px] md:items-center md:gap-16">
+              <div>
+                <h3 className="text-balance text-xl font-bold leading-tight text-[#0C140F] md:text-3xl">
+                  Nem precisa gravar: esse é o avatar do Guimas
+                </h3>
+                <p className="mt-2 text-base text-[#0C140F]/75">
+                  Com a voz dele, clonada. Tudo pedido à IA, em português.
+                </p>
+                <ol className="mt-5 space-y-4">
+                  {avatarSteps.map((step, i) => (
+                    <li key={step.title} className="flex gap-4">
+                      <span className="tabular flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#12CC1E] text-sm font-bold text-[#051408]">
+                        {i + 1}
+                      </span>
+                      <div>
+                        <h4 className="text-base font-bold text-[#0C140F]">{step.title}</h4>
+                        <p className="mt-0.5 text-base leading-relaxed text-[#0C140F]/75">
+                          {step.text}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+                <p className="mt-4 text-sm text-[#0C140F]/70">
+                  O HeyGen é pago à parte, só pelo que usar: na aula, 20 segundos
+                  de vídeo custaram US$ 0,82.
+                </p>
+              </div>
+              <div className="mt-6 md:mt-0">
+                <DemoVideo src="/edicao-video/avatar.mp4" poster="/edicao-video/avatar.jpg" />
+              </div>
             </div>
           </div>
         </section>
@@ -297,8 +342,8 @@ const SalesPage = ({ checkoutUrl }: { checkoutUrl: string }) => {
                 <li className="flex gap-3">
                   <Laptop size={20} className="mt-0.5 shrink-0 text-[#0B8F14]" aria-hidden="true" />
                   <span>
-                    <strong>Um computador comum.</strong> Você pode comprar agora
-                    pelo celular e editar depois no computador.
+                    <strong>Um computador comum.</strong> Não precisa ser
+                    potente: 4 GB de memória já bastam.
                   </span>
                 </li>
                 <li className="flex gap-3">
@@ -309,14 +354,18 @@ const SalesPage = ({ checkoutUrl }: { checkoutUrl: string }) => {
                   </span>
                 </li>
               </ul>
+              <p className="mt-6 border-t border-[#0C140F]/10 pt-5 text-sm text-[#0C140F]/75">
+                Está no celular agora? Receba o link no WhatsApp e abra no
+                computador quando quiser.
+              </p>
               <a
                 href={COURSE_WHATSAPP_LINK_NO_COMPUTADOR}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-5 flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#0C140F]/25 px-4 text-sm font-semibold text-[#0C140F]"
+                className="mt-3 flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#0C140F]/25 px-4 text-sm font-semibold text-[#0C140F]"
               >
                 <MessageCircle size={18} className="shrink-0" aria-hidden="true" />
-                Pedir o link no WhatsApp
+                Receber o link no WhatsApp
               </a>
             </div>
           </div>

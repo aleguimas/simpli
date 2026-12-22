@@ -2,10 +2,16 @@ import { useEffect, useRef, useState } from "react";
 import { Volume2, VolumeX } from "lucide-react";
 
 /**
- * O mesmo vídeo do anúncio: a pessoa pede em português e a edição acontece.
+ * Vídeo vertical da página (por padrão, o mesmo do anúncio).
  * Toca mudo quando aparece na tela; o toque liga o som e volta ao começo.
  */
-const DemoVideo = () => {
+const DemoVideo = ({
+  src = "/edicao-video/demonstracao.mp4",
+  poster = "/edicao-video/demonstracao.jpg",
+}: {
+  src?: string;
+  poster?: string;
+}) => {
   const ref = useRef<HTMLVideoElement>(null);
   const [sound, setSound] = useState(false);
 
@@ -47,12 +53,12 @@ const DemoVideo = () => {
         loop
         playsInline
         preload="none"
-        poster="/edicao-video/demonstracao.jpg"
+        poster={poster}
         width={480}
         height={854}
         className="h-full w-full object-cover"
       >
-        <source src="/edicao-video/demonstracao.mp4" type="video/mp4" />
+        <source src={src} type="video/mp4" />
       </video>
       <span className="absolute inset-x-3 bottom-3 flex min-h-[40px] items-center justify-center gap-2 rounded-full bg-black/75 px-3 text-sm font-semibold text-white">
         {sound ? (

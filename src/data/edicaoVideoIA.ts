@@ -41,7 +41,7 @@ export const courseFaqs = [
   },
   {
     q: "Vou gastar com mais alguma coisa?",
-    a: "Você precisa de uma assinatura de IA: o Claude, de US$ 20 por mês, ou o GPT, com a ferramenta Codex. O curso ensina a gastar pouco do plano. Os outros programas são gratuitos. O avatar com voz é opcional e custa menos de US$ 1 por vídeo.",
+    a: "Você precisa de uma assinatura de IA: o Claude, de US$ 20 por mês, ou o GPT, com a ferramenta Codex. O curso ensina a gastar pouco do plano. Os outros programas são gratuitos. O avatar com a sua voz é opcional: o HeyGen cobra por uso, cerca de US$ 0,82 a cada 20 segundos de vídeo.",
   },
   {
     q: "Quais programas vou usar?",
