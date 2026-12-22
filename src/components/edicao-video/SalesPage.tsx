@@ -413,7 +413,8 @@ const SalesPage = ({ checkoutUrl }: { checkoutUrl: string }) => {
             <div className="text-center">
               <span className="inline-flex items-center gap-2 rounded-full border border-[#12CC1E]/40 bg-[#12CC1E]/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#24E832]">
                 <Plus size={12} strokeWidth={3} aria-hidden="true" />
-                Opcional no checkout · +R$ 19,90
+                Opcional no checkout ·{" "}
+                <s className="font-semibold text-white/55">R$ 29,90</s> R$ 19,90
               </span>
               <h2 className="mt-4 text-balance text-2xl font-bold leading-tight text-white md:text-4xl">
                 Quer turbinar suas edições?{" "}
@@ -422,10 +423,11 @@ const SalesPage = ({ checkoutUrl }: { checkoutUrl: string }) => {
                 </span>
               </h2>
               <p className="mx-auto mt-3 max-w-2xl text-base text-white/75 md:text-lg">
-                Na hora de pagar, marque a{" "}
-                <strong className="text-white">Biblioteca de Efeitos</strong> por
-                mais R$ 19,90: são 73 efeitos prontos em 10 categorias, e a IA
-                escolhe qual usar em cada parte do seu vídeo.
+                Separada, a <strong className="text-white">Biblioteca de Efeitos</strong>{" "}
+                custa R$ 29,90. Junto com o curso, sai por{" "}
+                <strong className="text-white">R$ 19,90</strong>: é só marcar na hora
+                de pagar. São 73 efeitos prontos em 10 categorias, e a IA escolhe
+                qual usar em cada parte do seu vídeo.
               </p>
             </div>
             <div className="mt-8">
