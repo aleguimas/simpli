@@ -7,18 +7,17 @@ import {
   Plus,
   Laptop,
   MessageCircle,
-  Play,
   ShieldCheck,
 } from "lucide-react";
 import {
   COURSE_WHATSAPP_LINK_NO_COMPUTADOR,
-  COURSE_YOUTUBE_ID,
   courseFaqs,
   courseInstructor,
   coursePrice,
 } from "@/data/edicaoVideoIA";
 import { trackCheckoutClick } from "./checkout";
 import DemoVideo from "./DemoVideo";
+import PresentationVideo from "./PresentationVideo";
 import EffectsAppPreview from "./EffectsAppPreview";
 
 /*
@@ -96,41 +95,6 @@ const BuyButton = ({
   </a>
 );
 
-// O YouTube só carrega se a pessoa quiser assistir.
-const FullPresentation = () => {
-  const [open, setOpen] = useState(false);
-  return (
-    <div className="aspect-video w-full overflow-hidden rounded-2xl border border-white/15 bg-black">
-      {open ? (
-        <iframe
-          src={`https://www.youtube.com/embed/${COURSE_YOUTUBE_ID}?rel=0&playsinline=1&autoplay=1`}
-          title="Apresentação do curso Edição de Vídeos com IA"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-          className="h-full w-full border-0"
-        />
-      ) : (
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          className="relative block h-full w-full"
-          aria-label="Assistir à apresentação do curso"
-        >
-          <img
-            src={`https://i.ytimg.com/vi/${COURSE_YOUTUBE_ID}/hqdefault.jpg`}
-            alt=""
-            loading="lazy"
-            className="h-full w-full object-cover"
-          />
-          <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#12CC1E] text-[#051408]">
-            <Play size={26} fill="currentColor" className="ml-1" aria-hidden="true" />
-          </span>
-        </button>
-      )}
-    </div>
-  );
-};
-
 const SalesPage = ({ checkoutUrl }: { checkoutUrl: string }) => {
   const heroCtaRef = useRef<HTMLAnchorElement>(null);
   const offerCtaRef = useRef<HTMLAnchorElement>(null);
@@ -153,25 +117,25 @@ const SalesPage = ({ checkoutUrl }: { checkoutUrl: string }) => {
     <>
       <main>
         <section id="topo" className="ev-dark-grid px-5 pb-10 pt-6 md:py-16">
-          <div className="mx-auto max-w-5xl md:grid md:grid-cols-[1fr_320px] md:items-center md:gap-x-16">
-            <div className="text-center md:self-end md:text-left">
+          <div className="mx-auto max-w-3xl">
+            <div className="text-center">
               <h1 className="text-balance text-[1.9rem] font-bold leading-[1.1] tracking-tight text-white md:text-5xl">
                 Edite seus vídeos{" "}
                 <span className="ev-green-gradient-text">
                   só conversando com a IA
                 </span>
               </h1>
-              <p className="mx-auto mt-3 max-w-md text-balance text-base leading-snug text-white/80 md:mx-0 md:mt-5 md:text-xl">
+              <p className="mx-auto mt-3 max-w-md text-balance text-base leading-snug text-white/80 md:mt-5 md:max-w-xl md:text-xl">
                 Sem CapCut e sem programar. Você pede em português e ela monta o
                 vídeo, até com um avatar seu falando com a sua voz.
               </p>
             </div>
 
-            <div className="mt-5 md:col-start-2 md:row-span-2 md:row-start-1 md:mt-0">
-              <DemoVideo />
+            <div className="mt-5 md:mt-8">
+              <PresentationVideo />
             </div>
 
-            <div className="mt-5 text-center md:mt-8 md:self-start md:text-left">
+            <div className="mt-5 text-center md:mt-8">
               <BuyButton innerRef={heroCtaRef} href={checkoutUrl} location="hero_cta" />
               <p className="mt-3 text-sm text-white/80 md:text-base">
                 De <s className="text-white/60">{coursePrice.anchor}</s> por{" "}
@@ -298,10 +262,10 @@ const SalesPage = ({ checkoutUrl }: { checkoutUrl: string }) => {
               </ol>
             </div>
             <div className="mt-8 md:mt-0">
-              <p className="mb-3 text-base text-white/80">
-                Quer ver com calma? O Guimas explica o curso:
+              <p className="mb-3 text-center text-base text-white/80 md:text-left">
+                Um vídeo editado assim, do começo ao fim:
               </p>
-              <FullPresentation />
+              <DemoVideo />
             </div>
           </div>
         </section>
