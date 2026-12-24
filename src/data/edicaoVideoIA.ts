@@ -28,6 +28,22 @@ export const coursePrice = {
   access: "6 meses",
 };
 
+/**
+ * Cupom de fim de ano criado na Ticto. O preço da página continua o normal;
+ * a página só avisa do cupom, que a pessoa digita no pagamento.
+ * Depois do prazo o aviso some sozinho.
+ */
+export const courseCoupon = {
+  code: "CLAUDE",
+  percent: 20,
+  untilLabel: "03/01",
+  /** Último instante do cupom, horário de Brasília. */
+  until: "2027-01-03T23:59:59-03:00",
+};
+
+export const isCouponActive = (now: Date = new Date()) =>
+  now.getTime() <= new Date(courseCoupon.until).getTime();
+
 // Usadas também nos dados estruturados da página (edicaoVideoIASeo.ts).
 export const courseFaqs = [
   {

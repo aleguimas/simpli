@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import {
   ArrowRight,
+  Copy,
+  Ticket,
   Bot,
   Check,
   ChevronDown,
@@ -12,8 +14,10 @@ import {
 import {
   COURSE_WHATSAPP_LINK_NO_COMPUTADOR,
   courseFaqs,
+  courseCoupon,
   courseInstructor,
   coursePrice,
+  isCouponActive,
 } from "@/data/edicaoVideoIA";
 import { trackCheckoutClick } from "./checkout";
 import DemoVideo from "./DemoVideo";
@@ -75,10 +79,12 @@ const BuyButton = ({
   href,
   location,
   innerRef,
+  price = coursePrice.cashShort,
 }: {
   href: string;
   location: string;
   innerRef?: RefObject<HTMLAnchorElement>;
+  price?: string;
 }) => (
   // Abre na mesma aba: navegadores internos (TikTok, Instagram) podem
   // bloquear a abertura de uma nova.
@@ -91,14 +97,52 @@ const BuyButton = ({
     <span className="ev-cta-arrow" aria-hidden="true">
       <ArrowRight size={18} strokeWidth={2.5} />
     </span>
-    <span className="whitespace-nowrap">Quero o curso por {coursePrice.cashShort}</span>
+    <span className="whitespace-nowrap">Quero o curso por {price}</span>
   </a>
 );
+
+// Aviso do cupom: a pessoa copia o código e cola no campo "Possui um cupom?"
+// do checkout. O preço da página continua o normal.
+const CouponTicket = () => {
+  const [copied, setCopied] = useState(false);
+  const copy = () => {
+    navigator.clipboard
+      ?.writeText(courseCoupon.code)
+      .then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2500);
+      })
+      .catch(() => undefined);
+  };
+  return (
+    <div className="mx-auto mt-4 flex max-w-sm items-center gap-3 rounded-2xl border-2 border-dashed border-[#24E832]/70 bg-[#12CC1E]/10 px-4 py-3 text-left">
+      <Ticket size={26} className="shrink-0 text-[#24E832]" aria-hidden="true" />
+      <p className="flex-1 text-sm leading-snug text-white/85">
+        Use o cupom{" "}
+        <strong className="font-mono text-base tracking-wider text-white">{courseCoupon.code}</strong>{" "}
+        no pagamento e ganhe <strong className="text-white">{courseCoupon.percent}% de desconto</strong>.
+        Até {courseCoupon.untilLabel}.
+      </p>
+      <button
+        type="button"
+        onClick={copy}
+        className="flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full bg-[#12CC1E] px-3.5 text-xs font-bold uppercase tracking-wide text-[#051408]"
+      >
+        <Copy size={14} strokeWidth={2.5} aria-hidden="true" />
+        {copied ? "Copiado" : "Copiar"}
+      </button>
+    </div>
+  );
+};
 
 const SalesPage = ({ checkoutUrl }: { checkoutUrl: string }) => {
   const heroCtaRef = useRef<HTMLAnchorElement>(null);
   const offerCtaRef = useRef<HTMLAnchorElement>(null);
   const [showBar, setShowBar] = useState(false);
+  // O HTML é gerado no build com o cupom valendo; no navegador confere a data
+  // e volta ao preço normal depois do prazo.
+  const [coupon, setCoupon] = useState(true);
+  useEffect(() => setCoupon(isCouponActive()), []);
 
   // A barra fixa só aparece quando nenhum dos botões principais está na tela.
   useEffect(() => {
@@ -116,6 +160,14 @@ const SalesPage = ({ checkoutUrl }: { checkoutUrl: string }) => {
   return (
     <>
       <main>
+        {coupon && (
+          <div className="bg-[#12CC1E] px-4 py-2 text-center text-sm font-semibold leading-snug text-[#051408] md:text-base">
+            Presente de fim de ano: cupom{" "}
+            <strong className="font-extrabold">{courseCoupon.code}</strong> dá{" "}
+            {courseCoupon.percent}% de desconto até {courseCoupon.untilLabel}
+          </div>
+        )}
+
         <section id="topo" className="ev-dark-grid px-5 pb-10 pt-6 md:py-16">
           <div className="mx-auto max-w-3xl">
             <div className="text-center">
@@ -131,8 +183,22 @@ const SalesPage = ({ checkoutUrl }: { checkoutUrl: string }) => {
               </p>
             </div>
 
-            <div className="mt-5 md:mt-8">
-              <PresentationVideo />
+            {/* Vídeo curto, mudo e em loop: gravação bruta → pedido à IA → vídeo editado.
+                Feito no Remotion (composição Site-HeroAntesDepois). */}
+            <div className="mx-auto mt-5 max-w-[440px] md:mt-8">
+              <video
+                src="/edicao-video/hero-antes-depois.mp4"
+                poster="/edicao-video/hero-antes-depois.jpg"
+                width={720}
+                height={720}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                aria-label="Eu gravei assim, pedi para a IA, e a IA entregou o vídeo editado"
+                className="aspect-square h-auto w-full rounded-2xl border border-white/10"
+              />
             </div>
 
             <div className="mt-5 text-center md:mt-8">
@@ -142,6 +208,7 @@ const SalesPage = ({ checkoutUrl }: { checkoutUrl: string }) => {
                 <strong className="text-white">{coursePrice.cashShort} à vista</strong>{" "}
                 ou {coursePrice.installments}
               </p>
+              {coupon && <CouponTicket />}
               <p className="mt-1 text-sm text-white/80 md:text-base">
                 Não gostou em 7 dias? Devolvemos o dinheiro.
               </p>
@@ -152,36 +219,10 @@ const SalesPage = ({ checkoutUrl }: { checkoutUrl: string }) => {
         <section className="ev-light-panel px-5 py-10 md:py-16">
           <div className="mx-auto max-w-5xl">
             <h2 className="text-balance text-2xl font-bold leading-tight text-[#0C140F] md:text-4xl">
-              Eu gravei assim.{" "}
-              <span className="block">A IA entregou assim.</span>
+              Veja como funciona, em 3 minutos
             </h2>
-            <div className="mt-5 grid grid-cols-[1.35fr_1fr] items-end gap-3 md:max-w-2xl md:gap-6">
-              <figure>
-                <img
-                  src="/edicao-video/antes.jpg"
-                  alt="Gravação original, na horizontal, sem nenhuma edição"
-                  width={720}
-                  height={405}
-                  loading="lazy"
-                  className="h-auto w-full rounded-xl"
-                />
-                <figcaption className="mt-2 text-sm text-[#0C140F]/75">
-                  Gravação do celular
-                </figcaption>
-              </figure>
-              <figure>
-                <img
-                  src="/edicao-video/demonstracao.jpg"
-                  alt="O mesmo vídeo na vertical, com zoom e título"
-                  width={480}
-                  height={854}
-                  loading="lazy"
-                  className="h-auto w-full rounded-xl"
-                />
-                <figcaption className="mt-2 text-sm font-semibold text-[#0B7A13]">
-                  Editado pela IA
-                </figcaption>
-              </figure>
+            <div className="mt-5 md:max-w-3xl">
+              <PresentationVideo />
             </div>
 
             <h3 className="mt-10 text-balance text-xl font-bold leading-tight text-[#0C140F] md:text-2xl">
@@ -353,6 +394,7 @@ const SalesPage = ({ checkoutUrl }: { checkoutUrl: string }) => {
             <p className="mt-1 text-base font-semibold text-white">
               ou {coursePrice.installments} no cartão
             </p>
+            {coupon && <CouponTicket />}
             <ul className="mt-5 space-y-3 text-base text-white/90 md:inline-block md:text-left">
               {included.map((item) => (
                 <li key={item} className="flex gap-3">
