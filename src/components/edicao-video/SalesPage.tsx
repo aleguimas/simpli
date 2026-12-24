@@ -10,6 +10,8 @@ import {
   Laptop,
   MessageCircle,
   ShieldCheck,
+  X,
+  Gift,
 } from "lucide-react";
 import {
   COURSE_WHATSAPP_LINK_NO_COMPUTADOR,
@@ -131,6 +133,103 @@ const CouponTicket = () => {
         <Copy size={14} strokeWidth={2.5} aria-hidden="true" />
         {copied ? "Copiado" : "Copiar"}
       </button>
+    </div>
+  );
+};
+
+// Aviso que aparece uma vez por pessoa (depois de 20 s ou da metade da página)
+// para lembrar do cupom. Não pede dado nenhum: só mostra o código e o botão.
+const POPUP_KEY = "ev_cupom_popup_visto";
+
+const CouponPopup = ({ checkoutUrl }: { checkoutUrl: string }) => {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    try {
+      if (localStorage.getItem(POPUP_KEY)) return;
+    } catch {
+      /* navegador sem localStorage: segue mostrando uma vez nesta visita */
+    }
+    let shown = false;
+    const show = () => {
+      if (shown) return;
+      shown = true;
+      setOpen(true);
+      try {
+        localStorage.setItem(POPUP_KEY, "1");
+      } catch {
+        /* ignora */
+      }
+      (window as unknown as { dataLayer?: unknown[] }).dataLayer?.push({
+        event: "cupom_popup_exibido",
+      });
+      cleanup();
+    };
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (max > 0 && window.scrollY / max >= 0.5) show();
+    };
+    const timer = window.setTimeout(show, 20000);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    const cleanup = () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("scroll", onScroll);
+    };
+    return cleanup;
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  if (!open) return null;
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-4 md:items-center"
+      onClick={() => setOpen(false)}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cupom-popup-titulo"
+        className="relative w-full max-w-md rounded-3xl border border-[#24E832]/40 bg-[#0C140F] px-5 pb-6 pt-7 text-center shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          type="button"
+          onClick={() => setOpen(false)}
+          aria-label="Fechar"
+          className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full text-white/60 hover:text-white"
+        >
+          <X size={20} aria-hidden="true" />
+        </button>
+        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#12CC1E]/15">
+          <Gift size={30} className="text-[#24E832]" aria-hidden="true" />
+        </span>
+        <h2
+          id="cupom-popup-titulo"
+          className="mt-3 text-balance text-2xl font-bold leading-tight text-white"
+        >
+          Um presente de fim de ano para você
+        </h2>
+        <p className="mt-2 text-balance text-sm leading-snug text-white/75">
+          Para você começar o ano editando seus vídeos com a IA.
+        </p>
+        <CouponTicket />
+        <div className="mt-5">
+          <BuyButton href={checkoutUrl} location="cupom_popup" />
+        </div>
+        <button
+          type="button"
+          onClick={() => setOpen(false)}
+          className="mt-3 min-h-[44px] text-sm text-white/60 underline underline-offset-4"
+        >
+          Depois eu vejo
+        </button>
+      </div>
     </div>
   );
 };
@@ -474,6 +573,8 @@ const SalesPage = ({ checkoutUrl }: { checkoutUrl: string }) => {
           <BuyButton href={checkoutUrl} location="sticky_mobile" />
         </div>
       )}
+
+      {coupon && <CouponPopup checkoutUrl={checkoutUrl} />}
     </>
   );
 };
