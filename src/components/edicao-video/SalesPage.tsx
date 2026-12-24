@@ -353,9 +353,6 @@ const SalesPage = ({ checkoutUrl }: { checkoutUrl: string }) => {
             <p className="mt-1 text-base font-semibold text-white">
               ou {coursePrice.installments} no cartão
             </p>
-            <p className="mt-1 text-xs text-white/70">
-              Parcelado com juros: total de {coursePrice.installmentsTotal}.
-            </p>
             <ul className="mt-5 space-y-3 text-base text-white/90 md:inline-block md:text-left">
               {included.map((item) => (
                 <li key={item} className="flex gap-3">

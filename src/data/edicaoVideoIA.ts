@@ -16,15 +16,14 @@ export const COURSE_WHATSAPP_LINK_NO_COMPUTADOR =
 
 /**
  * Preço do curso, igual ao checkout da Ticto (oferta O593590E7):
- * ancoragem R$ 97,90, R$ 47,00 à vista (Pix ou cartão) ou 9x de R$ 6,17
- * no cartão com juros pagos pelo cliente (total R$ 55,53).
+ * ancoragem R$ 97,90, R$ 47,00 à vista (Pix ou cartão) ou até 4x de R$ 11,75
+ * sem juros no cartão (total R$ 47,00).
  * Se mudar na Ticto, mude aqui.
  */
 export const coursePrice = {
   anchor: "R$ 97,90",
   cashShort: "R$ 47",
-  installments: "9x de R$ 6,17",
-  installmentsTotal: "R$ 55,53",
+  installments: "4x de R$ 11,75 sem juros",
   /** Tempo de acesso na área de membros da Ticto (oferta O593590E7). */
   access: "6 meses",
 };
@@ -49,7 +48,7 @@ export const courseFaqs = [
   },
   {
     q: "Como pago e quando recebo o acesso?",
-    a: "São R$ 47 à vista no Pix ou no cartão, ou até 9x de R$ 6,17 no cartão (total de R$ 55,53, com juros). No Pix, o acesso é liberado na hora e vale por 6 meses. Se o cartão for recusado, é só pagar pelo Pix.",
+    a: "São R$ 47 à vista no Pix ou no cartão, ou em até 4x de R$ 11,75 sem juros no cartão. No Pix, o acesso é liberado na hora e vale por 6 meses. Se o cartão for recusado, é só pagar pelo Pix.",
   },
   {
     q: "E se eu não gostar?",
